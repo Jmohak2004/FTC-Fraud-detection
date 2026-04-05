@@ -257,20 +257,20 @@ def detect_fraud(df, dataset_label=""):
 
 
 if __name__ == "__main__":
-    test2 = pd.read_csv('dataset_2_TEST.csv')
-    test4 = pd.read_csv('dataset_4_TEST.csv')
+    test2 = pd.read_csv('TEST_DATASET_1.csv')
+    test4 = pd.read_csv('TEST_DATASET_2.csv')
 
-    print("Running fraud detection on Dataset 2 (Test)...")
-    results2 = detect_fraud(test2, "Dataset2")
+    print("Running fraud detection on Dataset 1 (Test)...")
+    results2 = detect_fraud(test2, "Dataset1")
     print(results2['fraud_type'].value_counts())
     print(f"Total fraudulent transactions flagged: {results2['fraud_flag'].sum()}\n")
 
-    print("Running fraud detection on Dataset 4 (Test)...")
-    results4 = detect_fraud(test4, "Dataset4")
+    print("Running fraud detection on Dataset 2 (Test)...")
+    results4 = detect_fraud(test4, "Dataset2")
     print(results4['fraud_type'].value_counts())
     print(f"Total fraudulent transactions flagged: {results4['fraud_flag'].sum()}")
 
     # Save output
-    results2.to_csv('output_dataset2.csv', index=False)
-    results4.to_csv('output_dataset4.csv', index=False)
-    print("\nResults saved to output_dataset2.csv and output_dataset4.csv")
+    results2.to_csv('output_dataset1.csv', index=False)
+    results4.to_csv('output_dataset2.csv', index=False)
+    print("\nResults saved to output_dataset1.csv and output_dataset2.csv")
